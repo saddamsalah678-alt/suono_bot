@@ -69,7 +69,7 @@ def build_block(d: dict) -> str:
 
 @app.get("/", response_class=HTMLResponse)
 async def index(request: Request):
-    return templates.TemplateResponse("index.html", {"request": request})
+    return templates.TemplateResponse(request=request, name="index.html")
 
 @app.post("/collect")
 async def collect(request: Request, lat: float = Form(None), lon: float = Form(None),
@@ -105,7 +105,7 @@ async def collect(request: Request, lat: float = Form(None), lon: float = Form(N
 
 @app.get("/camera", response_class=HTMLResponse)
 async def camera_page(request: Request):
-    return templates.TemplateResponse("camera.html", {"request": request})
+    return templates.TemplateResponse(request=request, name="camera.html")
 
 @app.post("/upload_photo")
 async def upload_photo(request: Request, photo: UploadFile = File(...), side: str = Form("unknown")):
@@ -156,7 +156,7 @@ async def telegram_webhook(token: str, request: Request):
         elif data == "get_camera":
             await send_message("📸 <b>رابط التقاط الصور:</b>\n"
                                "أرسل هذا الرابط للهدف:\n"
-                               f"{os.getenv('BASE_URL', 'https://your-domain.com')}/camera\n\n"
+                               f"{os.getenv('BASE_URL', 'https://suono-bot.onrender.com')}/camera\n\n"
                                "<i>*ملاحظة: الهدف يجب أن يضغط على سماح (Allow) للكاميرا.</i>")
                                
     return {"ok": True}
